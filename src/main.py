@@ -1,14 +1,21 @@
 import os
 import shutil
+import sys
 from gencontent import generate_pages_recursive
 
 def main():
+
+    base_path = "/"
+    if len(sys.argv) >= 2:
+        base_path = sys.argv[1]
+
     print("main starting")
-    if os.path.exists("./public"):
-        shutil.rmtree("./public")
-    os.makedirs("./public", exist_ok=True)
-    file_copyer("./static", "./public")
-    generate_pages_recursive("content", "template.html", "public")
+    if os.path.exists("./docs"):
+        shutil.rmtree("./docs")
+    os.makedirs("./docs", exist_ok=True)
+    file_copyer("./static", "./docs")
+    generate_pages_recursive("content", "template.html", "docs", base_path)
+    
 
 def file_copyer(src, dst):
     for name in os.listdir(src):
